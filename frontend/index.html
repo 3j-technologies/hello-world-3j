@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portal Demo</title>
+    <title>Hello World 3J</title>
     <style>
       body {
         margin: 0;
@@ -75,8 +75,8 @@
   </head>
   <body>
     <div class="wrap">
-      <h1>Krisala Portal Demo</h1>
-      <p>Load this app at <code>/portal</code> and the FastAPI backend at <code>/portal/api</code>.</p>
+      <h1>Hello World 3J</h1>
+      <p>This frontend talks to a separate FastAPI backend container.</p>
 
       <div class="row">
         <input id="name" placeholder="Enter your name" />
@@ -86,18 +86,28 @@
       <div id="result"></div>
 
       <div class="links">
-        <a href="/portal/api/docs" target="_blank" rel="noreferrer">Open API Docs</a>
+        <a id="docs-link" href="#" target="_blank" rel="noreferrer">Open API Docs</a>
       </div>
     </div>
 
+    <script src="/config.js"></script>
     <script>
+      function getApiBaseUrl() {
+        if (window.APP_CONFIG && window.APP_CONFIG.API_BASE_URL) {
+          return window.APP_CONFIG.API_BASE_URL.replace(/\/$/, "");
+        }
+        return "http://localhost:8091";
+      }
+
+      document.getElementById("docs-link").href = `${getApiBaseUrl()}/docs`;
+
       async function sayHello() {
         const name = document.getElementById("name").value || "World";
         const result = document.getElementById("result");
         result.textContent = "Loading...";
 
         try {
-          const res = await fetch(`/portal/api/hello?name=${encodeURIComponent(name)}`);
+          const res = await fetch(`${getApiBaseUrl()}/hello?name=${encodeURIComponent(name)}`);
           const data = await res.json();
           result.textContent = data.message;
         } catch (err) {

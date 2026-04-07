@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY frontend /app/frontend
+COPY docker/frontend-start.sh /app/frontend-start.sh
+
+RUN chmod +x /app/frontend-start.sh
+
+EXPOSE 3005
+
+CMD ["/app/frontend-start.sh"]
